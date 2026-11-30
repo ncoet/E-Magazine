@@ -29,6 +29,7 @@ window.MAGAZINE_CONFIG = {
   },
   editorialBoard: [
     { role: 'Editor-in-Chief & Developer', name: 'Vishwa Randunu'},
+    { role: 'Co-Editor', name: 'Pawan Damsara'},
     { role: 'Co-Editor', name: 'Rasitha Manukula'},
     { role: 'Co-Editor', name: 'Hirushi Pramodya'},
     { role: 'Poetry & Fiction Desk', name: 'NCoET Students' },
