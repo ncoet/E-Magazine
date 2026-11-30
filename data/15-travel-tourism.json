@@ -1,0 +1,23 @@
+{
+  "order": 15,
+  "slug": "travel-tourism",
+  "category": "Travel & Tourism",
+  "tagline": "Scenic journeys, hidden destinations, and travel diaries.",
+  "articles": [
+    {
+      "id": "trv-01",
+      "title": "Misty Mornings in the Hill Country: A Student Photographer's Weekend Trail",
+      "author": "Devinda Jayakody",
+      "date": "November 20, 2026",
+      "readTime": "4 min read",
+      "summary": "Packing a light backpack, catching the dawn train, and discovering why slow travel sparks the best travel essays.",
+      "pullQuote": "Travel expands our geography, and writing about it expands our vocabulary.",
+      "content": [
+        "There is a quiet magic to stepping onto a railway platform before sunrise, watching mist drift lazily across tea terraces as the train winds uphill.",
+        "Keeping a tiny pocket travel log—jotting down three vivid sights, two sounds, and one conversation from each stop—turns a weekend excursion into a rich story worth sharing."
+      ],
+      "images": [],
+      "videos": []
+    }
+  ]
+}

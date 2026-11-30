@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE ENGLISH DAY CHRONICLE</title>
+
+  <!-- Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN with Dark Mode Class Support -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            // navy: {
+            //   950: '#071426',
+            //   900: '#0B1F3A',
+            //   800: '#132B4F',
+            //   700: '#1C3C6E',
+            // },
+            navy: {
+              950: '#080808',
+              900: '#111111',
+              800: '#1A1A1A',
+              700: '#262626',
+            },
+            gold: {
+              600: '#B89223',
+              500: '#D4AF37',
+              400: '#F5B700',
+              100: '#FBF5E2',
+              50: '#FDFBF3',
+            },
+            ink: '#0A0A0A',
+            paper: '#F8FAFC',
+            parchment: '#FFFDF8',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            editorial: '0 10px 30px -12px rgba(11, 31, 58, 0.14)',
+            card: '0 4px 20px -6px rgba(11, 31, 58, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Category Manifest & Application Engine -->
+  <script src="js/categories.js"></script>
+  <script src="js/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.8/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-paper dark:bg-[#050C17] text-ink dark:text-slate-100 font-sans antialiased selection:bg-gold-400/30 transition-colors duration-300 min-h-screen flex flex-col"
+      x-data="magazineApp()"
+      x-init="init()"
+      @keydown.window="handleKeydown($event)">
+
+  <!-- ========================================================= -->
+  <!-- TOAST NOTIFICATION                                        -->
+  <!-- ========================================================= -->
+  <div x-show="toast.visible"
+       x-transition:enter="transition ease-out duration-200"
+       x-transition:enter-start="opacity-0 translate-y-3"
+       x-transition:enter-end="opacity-100 translate-y-0"
+       x-transition:leave="transition ease-in duration-150"
+       x-transition:leave-start="opacity-100 translate-y-0"
+       x-transition:leave-end="opacity-0 translate-y-3"
+       x-cloak
+       class="fixed bottom-5 right-5 z-[110] max-w-sm bg-navy-900 dark:bg-navy-800 text-white border border-gold-500/60 shadow-2xl rounded-xl px-4 py-3 flex items-center gap-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-gold-400 shrink-0"></span>
+    <p class="text-sm font-medium leading-snug" x-text="toast.message"></p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- GLOBAL TOP CONTROL BAR (Mode Switcher + Theme + Reading)  -->
+  <!-- ========================================================= -->
+  <div class="sticky top-0 z-50 bg-navy-900/95 dark:bg-navy-950/95 backdrop-blur-md text-slate-200 border-b border-gold-500/40 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+
+      <!-- Left: Compact Brand Identity -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button @click="viewMode === 'book' ? goToPageIndex(0) : resetWebFilters()"
+                class="text-left group cursor-pointer flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-gold-500 text-navy-900 font-serif font-extrabold text-lg flex items-center justify-center shadow shrink-0">E</span>
+          <div class="leading-tight min-w-0">
+            <span class="font-serif font-bold text-sm sm:text-base text-white group-hover:text-gold-400 transition block truncate"
+                  x-text="config.title"></span>
+            <span class="text-[10px] uppercase tracking-widest text-gold-400/90 hidden sm:block"
+                  x-text="config.volume + ' • ' + config.issueDate"></span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Center: DUAL MODE SWITCHER (Book Mode [Default] vs Web Page Mode) -->
+      <div class="inline-flex items-center bg-navy-950/90 p-1 rounded-xl border border-gold-500/35 shadow-inner" role="group" aria-label="Reading Mode">
+        <button @click="setViewMode('book')"
+                :class="viewMode === 'book'
+                  ? 'bg-gold-500 text-navy-900 shadow font-bold'
+                  : 'text-slate-300 hover:text-white font-medium'"
+                class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <span>Book Mode</span>
+        </button>
+
+        <button @click="setViewMode('web')"
+                :class="viewMode === 'web'
+                  ? 'bg-gold-500 text-navy-900 shadow font-bold'
+                  : 'text-slate-300 hover:text-white font-medium'"
+                class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+          </svg>
+          <span>Web Mode</span>
+        </button>
+      </div>
+
+      <!-- Right: Book TOC, Bookmarks & Dark/Light Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <!-- Quick Contents Drawer Trigger -->
+        <button @click="tocDrawerOpen = true"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-white/10 text-xs font-semibold text-slate-100 transition cursor-pointer"
+                title="Browse all 26 categories">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          <span class="hidden md:inline">26 Categories</span>
+        </button>
+
+        <!-- Saved Reading List -->
+        <button @click="bookmarksOpen = true"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-white/10 text-xs font-semibold text-slate-100 transition cursor-pointer"
+                title="Saved Reading List">
+          <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+          </svg>
+          <span class="bg-gold-500 text-navy-900 font-extrabold px-1.5 rounded-full text-[10px]" x-text="bookmarks.length"></span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button @click="toggleTheme()"
+                :aria-label="darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'"
+                :title="darkMode ? 'Switch to Light Theme' : 'Switch to Dark Theme'"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-gold-500 text-gold-400 hover:text-navy-900 border border-gold-500/40 text-xs font-bold transition cursor-pointer">
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg x-show="darkMode" x-cloak class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg x-show="!darkMode" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <span class="hidden sm:inline" x-text="darkMode ? 'Light' : 'Dark'"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LOCAL FILE:// FALLBACK HELPER BANNER                      -->
+  <!-- ========================================================= -->
+  <div x-show="loadError" x-cloak class="bg-gold-100 dark:bg-navy-800 border-b border-gold-500/50 text-navy-900 dark:text-gold-100">
+    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm">
+      <div>
+        <p class="font-bold">Opened directly from disk (<code class="px-1 py-0.5 rounded bg-navy-900/10 dark:bg-navy-950/60">file://</code>)?</p>
+        <p class="text-xs opacity-90 mt-0.5">
+          Browsers block automatic JSON loading without a local server. Run via <strong>VS Code Live Server</strong> / <code>python -m http.server</code>, OR select the <code>data</code> folder right now:
+        </p>
+      </div>
+      <label class="shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900 text-xs font-bold cursor-pointer hover:opacity-90 transition shadow">
+        <span>Load <code>data/</code> Folder</span>
+        <input type="file" webkitdirectory directory multiple class="hidden" @change="handleLocalFolderUpload($event)" />
+      </label>
+    </div>
+  </div>
+
+  <!-- Loading Indicator -->
+  <div x-show="isLoading" class="flex-1 flex flex-col items-center justify-center py-24 gap-4">
+    <div class="w-12 h-12 rounded-full border-4 border-gold-500/30 border-t-gold-500 animate-spin"></div>
+    <p class="font-serif text-lg text-navy-900 dark:text-gold-400 font-semibold">Loading 26 Magazine Sections…</p>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODE 1 (DEFAULT): BOOK MODE (INTERACTIVE PAGE FLIPPING)   -->
+  <!-- ========================================================= -->
+  <main x-show="!isLoading && viewMode === 'book'"
+        x-cloak
+        class="flex-1 flex flex-col justify-between bg-gradient-to-b from-slate-200/80 via-slate-100 to-slate-200/70 dark:from-[#040A14] dark:via-[#071224] dark:to-[#040A14] py-6 sm:py-8 px-3 sm:px-6 transition-colors duration-300"
+        @touchstart.passive="handleTouchStart($event)"
+        @touchend.passive="handleTouchEnd($event)">
+
+    <!-- Book Top Mini-Controls -->
+    <div class="max-w-6xl w-full mx-auto mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300">
+        <span class="px-2.5 py-1 rounded-full bg-white dark:bg-navy-900 border border-slate-300 dark:border-gold-500/30 font-bold text-navy-900 dark:text-gold-400 shadow-sm"
+              x-text="currentPageLabel"></span>
+        <span class="hidden md:inline opacity-75">Use ← / → arrow keys or swipe to turn pages</span>
+      </div>
+
+      <!-- Quick Jump to Any of the 26 Categories -->
+      <div class="flex items-center gap-2">
+        <select @change="jumpToCategoryInBook($event.target.value); $event.target.value=''"
+                aria-label="Jump to category in book"
+                class="text-xs font-semibold bg-white dark:bg-navy-900 text-navy-900 dark:text-slate-100 border border-slate-300 dark:border-gold-500/35 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-gold-500 cursor-pointer shadow-sm">
+          <option value="">Jump to Category…</option>
+          <template x-for="sec in sections" :key="'jump-' + sec.slug">
+            <option :value="sec.slug" x-text="String(sec.order).padStart(2,'0') + '. ' + sec.name + ' (' + sec.articles.length + ')'"></option>
+          </template>
+        </select>
+
+        <button @click="goToPageIndex(1)"
+                class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 hover:bg-gold-50 dark:hover:bg-navy-800 text-navy-900 dark:text-gold-400 border border-slate-300 dark:border-gold-500/35 text-xs font-bold transition cursor-pointer shadow-sm">
+          Contents
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- BOOK STAGE (Prev Arrow | Book Spread | Next Arrow)      -->
+    <!-- ======================================================= -->
+    <div class="max-w-7xl w-full mx-auto flex items-center justify-center gap-2 sm:gap-5 flex-1 book-stage">
+
+      <!-- Left Turn Button (Desktop) -->
+      <button @click="prevSpread()"
+              :disabled="spreadIndex === 0"
+              aria-label="Previous Page"
+              class="hidden sm:flex w-11 h-11 lg:w-12 lg:h-12 rounded-full items-center justify-center bg-white dark:bg-navy-900 text-navy-900 dark:text-gold-400 border border-slate-300 dark:border-gold-500/40 shadow-lg hover:bg-gold-500 hover:text-navy-900 dark:hover:bg-gold-500 dark:hover:text-navy-900 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <!-- BOOK CONTAINER -->
+      <div class="w-full flex justify-center book-shell" :class="turnAnimation" @animationend="turnAnimation = ''">
+
+        <!-- A) FRONT COVER (Centered Single Hardcover) -->
+        <template x-if="currentSpread.mode === 'cover' || (currentSpread.mode === 'single' && currentSpread.page?.type === 'cover')">
+          <div class="w-full max-w-[540px] min-h-[620px] sm:min-h-[680px] rounded-r-2xl rounded-l-md cover-emboss text-white border-2 border-gold-500/70 shadow-2xl p-7 sm:p-11 flex flex-col justify-between relative overflow-hidden">
+            <!-- Left Hardcover Spine Strip -->
+            <div class="absolute inset-y-0 left-0 w-4 bg-gradient-to-r from-black/45 via-gold-500/20 to-transparent pointer-events-none"></div>
+            <!-- Corner Frame Lines -->
+            <div class="absolute inset-4 border border-gold-500/35 rounded-xl pointer-events-none"></div>
+
+            <div class="relative z-10 text-center pt-2">
+              <div class="inline-flex items-center gap-2.5 mb-3">
+                <span class="h-[1px] w-8 bg-gold-500"></span>
+                <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-gold-400" x-text="config.established"></span>
+                <span class="h-[1px] w-8 bg-gold-500"></span>
+              </div>
+              <p class="text-xs uppercase tracking-[0.22em] text-slate-300 font-semibold" x-text="config.volume + ' • ' + config.issueDate"></p>
+            </div>
+
+            <div class="relative z-10 text-center my-6">
+              <h1 class="font-serif text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.08]"
+                  x-text="config.title"></h1>
+              <div class="w-24 h-1 bg-gold-500 mx-auto my-5 rounded-full"></div>
+              <p class="text-sm sm:text-base text-gold-100 font-medium tracking-wide" x-text="config.subtitle"></p>
+              <p class="mt-2 text-xs sm:text-sm text-slate-300">
+                Theme: <span class="text-gold-400 font-serif italic text-base font-semibold" x-text="config.themeTitle"></span>
+              </p>
+
+              <!-- Edition Highlights Pill Grid -->
+              <div class="mt-8 grid grid-cols-3 gap-2.5 max-w-sm mx-auto text-center">
+                <div class="bg-navy-950/60 border border-gold-500/30 rounded-xl p-2.5">
+                  <span class="font-serif text-xl font-bold text-gold-400 block" x-text="sections.length"></span>
+                  <span class="text-[10px] uppercase tracking-wider text-slate-300">Categories</span>
+                </div>
+                <div class="bg-navy-950/60 border border-gold-500/30 rounded-xl p-2.5">
+                  <span class="font-serif text-xl font-bold text-gold-400 block" x-text="allArticles.length"></span>
+                  <span class="text-[10px] uppercase tracking-wider text-slate-300">Stories</span>
+                </div>
+                <div class="bg-navy-950/60 border border-gold-500/30 rounded-xl p-2.5">
+                  <span class="font-serif text-xl font-bold text-gold-400 block" x-text="Math.max(0, bookPages.length - 2)"></span>
+                  <span class="text-[10px] uppercase tracking-wider text-slate-300">Pages</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative z-10 flex flex-col items-center gap-3 pb-2">
+              <button @click="nextSpread()"
+                      class="inline-flex items-center gap-2.5 bg-gold-500 hover:bg-gold-400 text-navy-900 font-extrabold text-sm px-7 py-3 rounded-xl shadow-xl transition cursor-pointer">
+                <span>Open Magazine</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+              </button>
+              <p class="text-[11px] text-slate-400" x-text="config.publisher"></p>
+            </div>
+          </div>
+        </template>
+
+        <!-- B) BACK COVER (Centered Hardcover) -->
+        <template x-if="currentSpread.mode === 'backcover' || (currentSpread.mode === 'single' && currentSpread.page?.type === 'backcover')">
+          <div class="w-full max-w-[540px] min-h-[620px] sm:min-h-[680px] rounded-l-2xl rounded-r-md cover-emboss text-white border-2 border-gold-500/70 shadow-2xl p-8 sm:p-11 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute inset-4 border border-gold-500/30 rounded-xl pointer-events-none"></div>
+
+            <div class="relative z-10 text-center pt-4">
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.25em] text-gold-400">Colophon &amp; Credits</span>
+              <h2 class="font-serif text-3xl font-bold text-white mt-2" x-text="config.title"></h2>
+              <p class="text-xs text-slate-300 mt-1" x-text="config.issueDate + ' • ' + config.volume"></p>
+            </div>
+
+            <div class="relative z-10 bg-navy-950/60 border border-gold-500/30 rounded-2xl p-6 my-6">
+              <h3 class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold-400 mb-4 text-center">Editorial Board</h3>
+              <ul class="space-y-2.5 text-sm">
+                <template x-for="member in config.editorialBoard" :key="member.role">
+                  <li class="flex items-center justify-between border-b border-white/10 pb-2 last:border-0 last:pb-0">
+                    <span class="text-slate-300 text-xs" x-text="member.role"></span>
+                    <span class="font-semibold text-white" x-text="member.name"></span>
+                  </li>
+                </template>
+              </ul>
+            </div>
+
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-center gap-3 pb-2">
+              <button @click="goToPageIndex(0)"
+                      class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold text-sm transition cursor-pointer">
+                ↺ Return to Cover
+              </button>
+              <button @click="setViewMode('web')"
+                      class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/40 font-bold text-sm transition cursor-pointer">
+                Switch to Web Mode
+              </button>
+            </div>
+          </div>
+        </template>
+
+        <!-- C) OPEN TWO-PAGE SPREAD (Desktop) OR SINGLE INNER PAGE (Mobile) -->
+        <template x-if="currentSpread.mode === 'double' || (currentSpread.mode === 'single' && currentSpread.page && currentSpread.page.type !== 'cover' && currentSpread.page.type !== 'backcover')">
+          <div class="w-full max-w-6xl book-open-frame rounded-2xl overflow-hidden border border-slate-300 dark:border-gold-500/30 bg-parchment dark:bg-[#0D1B30] grid grid-cols-1 lg:grid-cols-2 min-h-[620px] lg:h-[700px]">
+
+            <!-- Iterate 2 slots on desktop [left, right] or 1 slot on mobile [page] -->
+            <template x-for="(pg, slotIdx) in (currentSpread.mode === 'double' ? [currentSpread.left, currentSpread.right] : [currentSpread.page])"
+                      :key="'slot-' + spreadIndex + '-' + slotIdx">
+
+              <section :class="[
+                         slotIdx === 0 && currentSpread.mode === 'double' ? 'book-left-page lg:border-r border-slate-200 dark:border-gold-500/20' : '',
+                         slotIdx === 1 ? 'book-right-page' : ''
+                       ]"
+                       class="flex flex-col justify-between p-6 sm:p-8 lg:p-9 h-full overflow-hidden relative">
+
+                <!-- 1. TABLE OF CONTENTS PAGE -->
+                <template x-if="pg && pg.type === 'toc'">
+                  <div class="flex flex-col h-full justify-between">
+                    <div>
+                      <div class="flex items-center justify-between border-b-2 border-navy-900 dark:border-gold-500/60 pb-2.5 mb-4">
+                        <div>
+                          <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-gold-600 dark:text-gold-400">
+                            Table of Contents
+                          </span>
+                          <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 dark:text-white"
+                              x-text="pg.part === 1 ? 'Sections 01 – 13' : 'Sections 14 – 26'"></h2>
+                        </div>
+                        <span class="text-xs font-serif italic text-slate-500 dark:text-slate-400" x-text="config.issueDate"></span>
+                      </div>
+
+                      <div class="space-y-1.5 overflow-y-auto max-h-[500px] pr-1 book-page-scroll">
+                        <template x-for="entry in pg.entries" :key="entry.slug">
+                          <button @click="goToPageIndex(entry.startPage)"
+                                  class="w-full group flex items-baseline justify-between gap-2 py-1.5 px-2 rounded-lg hover:bg-gold-50 dark:hover:bg-navy-800/80 transition text-left cursor-pointer">
+                            <span class="flex items-baseline gap-2 min-w-0">
+                              <span class="font-mono text-xs font-bold text-gold-600 dark:text-gold-400 shrink-0"
+                                    x-text="String(entry.order).padStart(2, '0')"></span>
+                              <span class="text-sm font-semibold text-navy-900 dark:text-slate-100 group-hover:text-gold-600 dark:group-hover:text-gold-400 truncate"
+                                    x-text="entry.name"></span>
+                            </span>
+                            <span class="flex-1 border-b border-dotted border-slate-300 dark:border-slate-700 mx-1"></span>
+                            <span class="text-xs font-bold shrink-0"
+                                  :class="entry.startPage ? 'text-navy-900 dark:text-gold-400' : 'text-slate-400'"
+                                  x-text="entry.startPage ? ('p. ' + entry.startPage) : '—'"></span>
+                          </button>
+                        </template>
+                      </div>
+                    </div>
+
+                    <div class="pt-3 mt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                      <span x-text="config.title"></span>
+                      <span class="font-bold text-navy-900 dark:text-gold-400" x-text="'Page ' + pg.pageNumber"></span>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 2. ARTICLE PAGE -->
+                <template x-if="pg && pg.type === 'article'">
+                  <div class="flex flex-col h-full justify-between">
+                    <!-- Running Header -->
+                    <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-200 dark:border-white/10 shrink-0">
+                      <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-gold-600 dark:text-gold-400 truncate">
+                        <span class="px-1.5 py-0.5 rounded bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900"
+                              x-text="String(pg.sectionOrder).padStart(2,'0')"></span>
+                        <span class="truncate" x-text="pg.sectionName"></span>
+                      </span>
+                      <button @click="toggleBookmark(pg.article.id)"
+                              :title="isBookmarked(pg.article.id) ? 'Remove bookmark' : 'Save to Reading List'"
+                              class="p-1 rounded hover:bg-slate-200/70 dark:hover:bg-navy-800 text-slate-500 dark:text-slate-300 cursor-pointer shrink-0">
+                        <svg class="w-4 h-4" :fill="isBookmarked(pg.article.id) ? '#D4AF37' : 'none'" :stroke="isBookmarked(pg.article.id) ? '#D4AF37' : 'currentColor'" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <!-- Scrollable Magazine Body -->
+                    <div class="flex-1 overflow-y-auto pr-1.5 space-y-4 book-page-scroll">
+                      <div>
+                        <h2 class="font-serif text-xl sm:text-2xl font-bold text-navy-900 dark:text-white leading-snug"
+                            x-text="pg.article.title"></h2>
+                        <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                          By <span class="text-navy-900 dark:text-gold-400 font-semibold" x-text="pg.article.author"></span>
+                          <span class="mx-1.5">•</span>
+                          <span x-text="pg.article.date"></span>
+                          <span class="mx-1.5">•</span>
+                          <span x-text="pg.article.readTime"></span>
+                        </p>
+                      </div>
+
+                      <!-- Optional Images (if available in JSON) -->
+                      <template x-if="pg.article.images && pg.article.images.length > 0">
+                        <div class="space-y-2">
+                          <figure @click="openLightbox(pg.article.images, 0)"
+                                  class="group relative aspect-video w-full rounded-xl overflow-hidden bg-navy-900 border border-slate-200 dark:border-gold-500/30 cursor-pointer shadow-sm">
+                            <img :src="pg.article.images[0].src" :alt="pg.article.images[0].caption || pg.article.title"
+                                 class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+                            <span class="absolute bottom-2 right-2 bg-navy-900/85 text-gold-400 text-[10px] font-bold px-2 py-0.5 rounded">
+                              <span x-text="pg.article.images.length > 1 ? ('1/' + pg.article.images.length + ' • Zoom') : 'Zoom'"></span>
+                            </span>
+                          </figure>
+                          <p x-show="pg.article.images[0].caption"
+                             class="text-[11px] italic text-slate-500 dark:text-slate-400"
+                             x-text="pg.article.images[0].caption"></p>
+                        </div>
+                      </template>
+
+                      <!-- Optional Videos (if available in JSON) -->
+                      <template x-if="pg.article.videos && pg.article.videos.length > 0">
+                        <div class="space-y-2">
+                          <template x-for="(vid, vIdx) in pg.article.videos" :key="'bvid-' + vIdx">
+                            <button @click="openVideo(vid)"
+                                    class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-navy-900 dark:bg-navy-950 text-white border border-gold-500/50 hover:border-gold-400 transition cursor-pointer text-left">
+                              <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-9 h-9 rounded-full bg-gold-500 text-navy-900 flex items-center justify-center shrink-0">
+                                  <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                </span>
+                                <div class="min-w-0">
+                                  <span class="text-[10px] uppercase tracking-widest text-gold-400 font-bold block">Featured Video</span>
+                                  <span class="text-xs sm:text-sm font-semibold truncate block" x-text="vid.title"></span>
+                                </div>
+                              </div>
+                              <span x-show="vid.duration" class="text-[11px] font-mono text-gold-400 shrink-0" x-text="vid.duration"></span>
+                            </button>
+                          </template>
+                        </div>
+                      </template>
+
+                      <!-- Article Paragraphs -->
+                      <div class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed space-y-3 whitespace-pre-line">
+                        <template x-for="(para, pIdx) in pg.article.paragraphs" :key="'bp-' + pIdx">
+                          <p :class="pIdx === 0 ? 'editorial-dropcap' : ''" x-text="para"></p>
+                        </template>
+                      </div>
+
+                      <!-- Optional Pull Quote -->
+                      <blockquote x-show="pg.article.pullQuote"
+                                  class="py-3 px-4 bg-navy-900/5 dark:bg-navy-800/70 border-l-4 border-gold-500 rounded-r-lg">
+                        <p class="font-serif italic text-sm sm:text-base text-navy-900 dark:text-gold-100"
+                           x-text="'“' + pg.article.pullQuote + '”'"></p>
+                      </blockquote>
+                    </div>
+
+                    <!-- Running Page Footer -->
+                    <div class="pt-3 mt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2 text-[11px] shrink-0">
+                      <button @click="openArticle(pg.article)"
+                              class="text-gold-600 dark:text-gold-400 font-bold hover:underline cursor-pointer">
+                        Open Full Reader ↗
+                      </button>
+                      <span class="font-bold text-navy-900 dark:text-gold-400" x-text="'Page ' + pg.pageNumber"></span>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 3. EDITORIAL NOTES / FILLER PAGE (for even spread alignment) -->
+                <template x-if="pg && pg.type === 'notes'">
+                  <div class="flex flex-col h-full justify-between items-center text-center py-8">
+                    <span class="text-[10px] font-extrabold uppercase tracking-[0.24em] text-gold-600 dark:text-gold-400">Reader Notes</span>
+                    <div class="max-w-xs space-y-4">
+                      <div class="w-14 h-14 mx-auto rounded-full bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900 font-serif text-2xl font-bold flex items-center justify-center">➳</div>
+                      <h3 class="font-serif text-2xl font-bold text-navy-900 dark:text-white">Until Next Year...</h3>
+                      <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        <!-- Authors can easily add articles, poetry, images, or videos to any of the 26 JSON category files inside the <code class="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-navy-800 text-xs">data/</code> folder—your new pages appear automatically! -->
+                      </p>
+                    </div>
+                    <span class="text-[11px] font-bold text-navy-900 dark:text-gold-400" x-text="'Page ' + pg.pageNumber"></span>
+                  </div>
+                </template>
+
+              </section>
+            </template>
+
+          </div>
+        </template>
+
+      </div>
+
+      <!-- Right Turn Button (Desktop) -->
+      <button @click="nextSpread()"
+              :disabled="spreadIndex >= totalSpreads - 1"
+              aria-label="Next Page"
+              class="hidden sm:flex w-11 h-11 lg:w-12 lg:h-12 rounded-full items-center justify-center bg-white dark:bg-navy-900 text-navy-900 dark:text-gold-400 border border-slate-300 dark:border-gold-500/40 shadow-lg hover:bg-gold-500 hover:text-navy-900 dark:hover:bg-gold-500 dark:hover:text-navy-900 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Bottom Page Scrubber & Mobile Turn Controls -->
+    <div class="max-w-4xl w-full mx-auto mt-5 bg-white dark:bg-navy-900 border border-slate-300 dark:border-gold-500/30 rounded-2xl px-4 py-3 shadow-md flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <button @click="prevSpread()" :disabled="spreadIndex === 0"
+                class="px-3 py-1.5 rounded-lg bg-navy-900 dark:bg-navy-800 hover:bg-navy-800 dark:hover:bg-navy-700 text-gold-400 text-xs font-bold disabled:opacity-35 transition cursor-pointer">
+          ← Prev
+        </button>
+        <button @click="nextSpread()" :disabled="spreadIndex >= totalSpreads - 1"
+                class="px-3 py-1.5 rounded-lg bg-navy-900 dark:bg-navy-800 hover:bg-navy-800 dark:hover:bg-navy-700 text-gold-400 text-xs font-bold disabled:opacity-35 transition cursor-pointer">
+          Next →
+        </button>
+      </div>
+
+      <!-- Interactive Page Progress Slider -->
+      <div class="flex-1 min-w-[140px] flex items-center gap-3">
+        <input type="range" min="0" :max="Math.max(0, totalSpreads - 1)"
+               x-model.number="spreadIndex"
+               aria-label="Flip through magazine pages"
+               class="w-full accent-gold-500 cursor-pointer h-1.5 bg-slate-200 dark:bg-navy-800 rounded-lg" />
+      </div>
+
+      <!-- Go to Page Input -->
+      <form @submit.prevent="handleJumpPageSubmit()" class="flex items-center gap-1.5">
+        <input type="number" min="0" :max="Math.max(0, bookPages.length - 1)"
+               x-model="jumpPageInput"
+               placeholder="Page #"
+               class="w-16 px-2 py-1 text-xs rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-300 dark:border-white/15 text-navy-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-gold-500" />
+        <button type="submit"
+                class="px-2.5 py-1 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-900 text-xs font-bold cursor-pointer">
+          Go
+        </button>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODE 2: WEB PAGE MODE (Editorial Broadsheet Layout)       -->
+  <!-- ========================================================= -->
+  <div x-show="!isLoading && viewMode === 'web'" x-cloak class="flex-1 flex flex-col">
+
+    <!-- 1. Symmetrical Newspaper Masthead -->
+    <header class="bg-white dark:bg-navy-950 border-b border-slate-200 dark:border-white/10 transition-colors">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-4 border-b-2 border-navy-900 dark:border-gold-500/70 pb-5">
+          <div class="md:col-span-3 text-center md:text-left order-2 md:order-1">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 font-semibold">Digital E-Magazine</p>
+            <p class="text-sm font-medium text-navy-900 dark:text-white mt-0.5" x-text="config.subtitle"></p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">26 Curated Sections</p>
+          </div>
+
+          <div class="md:col-span-6 text-center order-1 md:order-2">
+            <div class="inline-flex items-center gap-2 mb-1.5">
+              <span class="h-[1px] w-8 bg-gold-500"></span>
+              <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-600 dark:text-gold-400" x-text="config.established"></span>
+              <span class="h-[1px] w-8 bg-gold-500"></span>
+            </div>
+            <h1 @click="resetWebFilters()"
+                class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-navy-900 dark:text-white cursor-pointer leading-tight"
+                x-text="config.title"></h1>
+            <p class="mt-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium tracking-wide">
+              Theme: <span class="text-navy-900 dark:text-gold-400 font-semibold" x-text="config.themeTitle"></span>
+              <span class="text-gold-500 mx-1.5">•</span>
+              <span x-text="config.issueDate"></span>
+            </p>
+          </div>
+
+          <div class="md:col-span-3 text-center md:text-right order-3">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 font-semibold">Edition</p>
+            <p class="text-sm font-semibold text-navy-900 dark:text-white mt-0.5" x-text="config.volume"></p>
+            <p class="text-xs text-gold-600 dark:text-gold-400 font-medium mt-0.5" x-text="allArticles.length + ' Published Articles'"></p>
+          </div>
+        </div>
+        <div class="h-[2px] bg-gold-500/60 mt-1 rounded-full"></div>
+      </div>
+
+      <!-- Animated Ticker Bar -->
+      <div class="bg-navy-800 dark:bg-navy-900 text-white border-y border-navy-900 dark:border-gold-500/30 overflow-hidden ticker-wrapper">
+        <div class="max-w-7xl mx-auto flex items-center">
+          <div class="bg-gold-500 text-navy-900 px-3 sm:px-4 py-2 text-[11px] font-extrabold uppercase tracking-widest shrink-0 z-10">
+            Student Voices
+          </div>
+          <div class="overflow-hidden flex-1 py-2">
+            <div class="ticker-track text-xs sm:text-sm font-medium text-slate-100">
+              <template x-for="copy in [1, 2]" :key="copy">
+                <div class="flex items-center">
+                  <template x-for="(quote, idx) in config.tickerQuotes" :key="copy + '-' + idx">
+                    <span class="inline-flex items-center mx-6 whitespace-nowrap">
+                      <span class="text-gold-400 mr-2">※</span>
+                      <span class="italic" x-text="'“' + quote.text + '”'"></span>
+                      <span class="ml-2 text-gold-400/90 text-xs font-semibold" x-text="'— ' + quote.author"></span>
+                    </span>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Sticky Category Filter Bar & Live Search -->
+    <nav class="sticky top-[53px] z-40 bg-white/95 dark:bg-navy-950/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+        <!-- Scrollable Pills (All + 26 Ordered Categories) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+          <button @click="activeCategorySlug = 'all'"
+                  :class="activeCategorySlug === 'all'
+                    ? 'bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900 border-navy-900 dark:border-gold-500 shadow-sm'
+                    : 'bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 border-transparent'"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap border transition cursor-pointer">
+            All Sections (26)
+          </button>
+
+          <template x-for="sec in sections" :key="'pill-' + sec.slug">
+            <button @click="activeCategorySlug = sec.slug"
+                    :class="activeCategorySlug === sec.slug
+                      ? 'bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900 border-navy-900 dark:border-gold-500 shadow-sm'
+                      : 'bg-transparent text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-navy-800 border-transparent'"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition cursor-pointer">
+              <span x-text="sec.name"></span>
+            </button>
+          </template>
+        </div>
+
+        <!-- Live Search Input -->
+        <div class="relative w-full lg:w-72 shrink-0">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+          <input type="text"
+                 x-model.trim="searchQuery"
+                 placeholder="Search across all 26 categories..."
+                 class="w-full pl-10 pr-8 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-navy-900 text-navy-900 dark:text-white border border-slate-200 dark:border-white/15 rounded-lg focus:outline-none focus:ring-2 focus:ring-gold-500/50 transition" />
+          <button x-show="searchQuery.length > 0" @click="searchQuery = ''"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 dark:hover:text-white cursor-pointer">✕</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Active Filter Status Bar -->
+    <div x-show="searchQuery.length > 0 || activeCategorySlug !== 'all'" x-cloak
+         class="bg-gold-50 dark:bg-navy-900 border-b border-gold-500/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <div class="text-navy-900 dark:text-slate-100 font-semibold">
+          <span x-show="searchQuery.length > 0">
+            Matches for <span class="text-gold-600 dark:text-gold-400 font-bold" x-text="'“' + searchQuery + '”'"></span>
+            (<span x-text="totalFilteredCount"></span> found)
+          </span>
+          <span x-show="searchQuery.length === 0 && activeCategorySlug !== 'all'">
+            Section: <span class="text-gold-600 dark:text-gold-400 font-bold" x-text="getCategoryNameBySlug(activeCategorySlug)"></span>
+          </span>
+        </div>
+        <button @click="resetWebFilters()"
+                class="text-xs font-bold uppercase tracking-wider text-navy-900 dark:text-gold-400 underline underline-offset-4 cursor-pointer">
+          ← Show All Sections
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Web Content -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-14 flex-1">
+
+      <!-- Front Page Hero (Only shown when viewing All without search) -->
+      <section x-show="activeCategorySlug === 'all' && searchQuery === '' && leadArticle"
+               class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left 8 Cols: Cover Feature -->
+        <article x-show="leadArticle"
+                 class="lg:col-span-8 bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-editorial overflow-hidden flex flex-col">
+          <div x-show="leadArticle?.images?.length > 0"
+               @click="openArticle(leadArticle)"
+               class="relative aspect-video w-full bg-navy-950 overflow-hidden cursor-pointer group">
+            <img :src="leadArticle?.images?.[0]?.src" :alt="leadArticle?.title"
+                 class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" />
+            <span class="absolute top-4 left-4 bg-gold-500 text-navy-900 text-[11px] font-extrabold uppercase tracking-widest px-3 py-1 rounded-md shadow">
+              Cover Story
+            </span>
+          </div>
+
+          <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">
+                <span class="text-gold-600 dark:text-gold-400" x-text="leadArticle?.categoryName"></span>
+                <span>•</span>
+                <span x-text="'By ' + leadArticle?.author"></span>
+                <span>•</span>
+                <span x-text="leadArticle?.readTime"></span>
+              </div>
+              <h2 @click="openArticle(leadArticle)"
+                  class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-navy-900 dark:text-white leading-tight hover:text-gold-600 dark:hover:text-gold-400 transition cursor-pointer"
+                  x-text="leadArticle?.title"></h2>
+              <p class="mt-4 text-slate-600 dark:text-slate-300 text-base leading-relaxed" x-text="leadArticle?.summary"></p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <button @click="openArticle(leadArticle)"
+                      class="inline-flex items-center gap-2 bg-navy-900 dark:bg-gold-500 hover:opacity-90 text-white dark:text-navy-900 font-bold text-sm px-5 py-2.5 rounded-lg transition cursor-pointer">
+                <span>Read Full Article</span>
+                <span>→</span>
+              </button>
+              <button @click="toggleBookmark(leadArticle?.id)"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-white/15 text-xs font-semibold text-slate-600 dark:text-slate-200 hover:border-gold-500 transition cursor-pointer">
+                <span x-text="isBookmarked(leadArticle?.id) ? '★ Saved' : '☆ Save'"></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 4 Cols: Editor's Picks + Word of the Day -->
+        <aside class="lg:col-span-4 flex flex-col gap-6">
+          <div class="bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-card p-5">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-white/10 pb-3 mb-4">
+              <h3 class="font-serif text-lg font-bold text-navy-900 dark:text-white">Editor’s Picks</h3>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-gold-600 dark:text-gold-400">Highlights</span>
+            </div>
+            <div class="divide-y divide-slate-100 dark:divide-white/10 space-y-3.5">
+              <template x-for="(pick, idx) in editorsPicks" :key="pick.id">
+                <article @click="openArticle(pick)" :class="idx > 0 ? 'pt-3.5' : ''" class="group cursor-pointer">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400" x-text="pick.categoryName"></span>
+                  <h4 class="font-serif text-base font-bold text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 leading-snug mt-0.5" x-text="pick.title"></h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" x-text="pick.author + ' • ' + pick.readTime"></p>
+                </article>
+              </template>
+            </div>
+          </div>
+
+          <!-- Word of the Day Card -->
+          <div class="bg-navy-900 dark:bg-navy-800 text-white rounded-2xl border border-gold-500/50 shadow-editorial p-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-gold-400">Word of the Day</span>
+              <button @click="speakWotd()"
+                      class="px-2.5 py-1 rounded-lg bg-navy-800 dark:bg-navy-900 hover:bg-gold-500 text-gold-400 hover:text-navy-900 border border-gold-500/40 text-xs font-bold transition cursor-pointer">
+                <span x-text="isSpeakingWotd ? 'Playing…' : '🔊 Listen'"></span>
+              </button>
+            </div>
+            <h3 class="font-serif text-3xl font-bold text-white" x-text="config.wotd?.word"></h3>
+            <p class="text-xs text-gold-400 mt-1">
+              <span x-text="config.wotd?.phonetic"></span> • <span class="italic text-slate-300" x-text="config.wotd?.partOfSpeech"></span>
+            </p>
+            <p class="text-sm text-slate-200 leading-relaxed mt-3" x-text="config.wotd?.definition"></p>
+            <p class="mt-3 pt-3 border-t border-white/10 text-xs italic text-slate-300" x-text="'“' + config.wotd?.example + '”'"></p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Empty Search State -->
+      <div x-show="filteredSections.length === 0" x-cloak class="text-center py-16">
+        <h2 class="font-serif text-2xl font-bold text-navy-900 dark:text-white">No Matching Articles Found</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Try another keyword or clear your category filter.</p>
+        <button @click="resetWebFilters()" class="mt-4 px-5 py-2 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900 text-sm font-bold cursor-pointer">
+          View All Sections
+        </button>
+      </div>
+
+      <!-- Ordered Sections (1..26) Rendered Dynamically From Separate JSON Files -->
+      <template x-for="sec in filteredSections" :key="'websec-' + sec.slug">
+        <section class="scroll-mt-32">
+          <!-- Symmetrical Section Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-navy-900 dark:border-gold-500/60 pb-3.5 mb-7">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-gold-600 dark:text-gold-400"
+                    x-text="'Section ' + String(sec.order).padStart(2, '0')"></span>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy-900 dark:text-white mt-0.5"
+                  x-text="sec.name"></h2>
+            </div>
+            <p x-show="sec.tagline" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md sm:text-right"
+               x-text="sec.tagline"></p>
+          </div>
+
+          <!-- Responsive Editorial Card Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <template x-for="article in sec.articles" :key="article.id">
+              <article class="group bg-white dark:bg-navy-900 rounded-2xl border border-slate-200 dark:border-white/10 hover:border-gold-500 dark:hover:border-gold-400 shadow-card hover:shadow-editorial transition-all overflow-hidden flex flex-col">
+
+                <!-- Optional Image Frame -->
+                <template x-if="article.images.length > 0">
+                  <div @click="openArticle(article)" class="relative aspect-video w-full bg-navy-950 overflow-hidden cursor-pointer">
+                    <img :src="article.images[0].src" :alt="article.title"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                    <span x-show="article.videos.length > 0"
+                          class="absolute bottom-2.5 right-2.5 bg-gold-500 text-navy-900 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded shadow">
+                      ▶ Video Included
+                    </span>
+                  </div>
+                </template>
+
+                <!-- Card Text Body -->
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider text-gold-600 dark:text-gold-400"
+                            x-text="sec.name"></span>
+                      <span x-show="article.videos.length > 0 && article.images.length === 0"
+                            class="text-[10px] font-bold bg-gold-100 dark:bg-navy-800 text-navy-900 dark:text-gold-400 px-2 py-0.5 rounded">
+                        ▶ Video
+                      </span>
+                    </div>
+
+                    <h3 @click="openArticle(article)"
+                        class="font-serif text-xl font-bold text-navy-900 dark:text-white group-hover:text-gold-600 dark:group-hover:text-gold-400 leading-snug cursor-pointer"
+                        x-text="article.title"></h3>
+
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed line-clamp-3"
+                       x-text="article.summary"></p>
+                  </div>
+
+                  <div class="mt-5 pt-4 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+                    <div class="text-xs text-slate-500 dark:text-slate-400 min-w-0">
+                      <span class="font-semibold text-navy-900 dark:text-slate-200 block truncate" x-text="article.author"></span>
+                      <span x-text="article.readTime"></span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button @click.stop="toggleBookmark(article.id)"
+                              class="p-2 rounded-lg border border-slate-200 dark:border-white/15 hover:border-gold-500 text-slate-600 dark:text-slate-300 cursor-pointer">
+                        <svg class="w-4 h-4" :fill="isBookmarked(article.id) ? '#D4AF37' : 'none'" :stroke="isBookmarked(article.id) ? '#D4AF37' : 'currentColor'" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                        </svg>
+                      </button>
+                      <button @click="openArticle(article)"
+                              class="px-3.5 py-2 rounded-lg bg-navy-900 dark:bg-gold-500 hover:opacity-90 text-white dark:text-navy-900 text-xs font-bold transition cursor-pointer">
+                        Read
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </template>
+          </div>
+        </section>
+      </template>
+
+    </main>
+
+    <!-- Symmetrical Web Footer -->
+    <footer class="bg-navy-950 text-slate-300 border-t-4 border-gold-500 mt-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div>
+          <p class="font-serif text-lg font-bold text-white" x-text="config.title"></p>
+          <p class="text-slate-400 mt-1" x-text="config.publisher + ' • ' + config.issueDate"></p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button @click="setViewMode('book')"
+                  class="px-4 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-900 font-bold cursor-pointer">
+            Switch to Book Mode
+          </button>
+          <button @click="window.scrollTo({top:0, behavior:'smooth'})"
+                  class="px-4 py-2 rounded-lg bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/40 font-bold cursor-pointer">
+            Top ↑
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DRAWER: ALL 26 CATEGORIES QUICK NAVIGATION                -->
+  <!-- ========================================================= -->
+  <div x-show="tocDrawerOpen" x-transition.opacity x-cloak
+       class="fixed inset-0 z-[70] bg-navy-950/75 backdrop-blur-sm flex justify-start"
+       @click.self="tocDrawerOpen = false">
+    <div class="bg-white dark:bg-navy-900 w-full max-w-sm h-full shadow-2xl flex flex-col border-r border-gold-500/30"
+         x-show="tocDrawerOpen"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="-translate-x-full"
+         x-transition:enter-end="translate-x-0">
+      <div class="px-5 py-4 bg-navy-900 dark:bg-navy-950 text-white flex items-center justify-between border-b border-gold-500/30">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-400">Magazine Index</span>
+          <h3 class="font-serif text-lg font-bold">All 26 Categories</h3>
+        </div>
+        <button @click="tocDrawerOpen = false" class="p-1.5 rounded-lg hover:bg-navy-800 cursor-pointer">✕</button>
+      </div>
+      <div class="p-3 overflow-y-auto flex-1 space-y-1">
+        <template x-for="sec in sections" :key="'drawer-' + sec.slug">
+          <button @click="viewMode === 'book' ? jumpToCategoryInBook(sec.slug) : (selectWebCategory(sec.slug), tocDrawerOpen = false)"
+                  class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-gold-50 dark:hover:bg-navy-800 transition text-left cursor-pointer">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <span class="font-mono text-xs font-bold text-gold-600 dark:text-gold-400" x-text="String(sec.order).padStart(2,'0')"></span>
+              <span class="text-sm font-semibold text-navy-900 dark:text-slate-100 truncate" x-text="sec.name"></span>
+            </span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-navy-950 text-slate-600 dark:text-gold-400"
+                  x-text="sec.articles.length"></span>
+          </button>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DRAWER: SAVED READING LIST                                -->
+  <!-- ========================================================= -->
+  <div x-show="bookmarksOpen" x-transition.opacity x-cloak
+       class="fixed inset-0 z-[70] bg-navy-950/75 backdrop-blur-sm flex justify-end"
+       @click.self="bookmarksOpen = false">
+    <div class="bg-white dark:bg-navy-900 w-full max-w-md h-full shadow-2xl flex flex-col border-l border-gold-500/30"
+         x-show="bookmarksOpen"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="translate-x-full"
+         x-transition:enter-end="translate-x-0">
+      <div class="px-6 py-4 bg-navy-900 dark:bg-navy-950 text-white flex items-center justify-between border-b border-gold-500/30">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-gold-400">Personal Archive</span>
+          <h3 class="font-serif text-xl font-bold">Saved Reading List</h3>
+        </div>
+        <button @click="bookmarksOpen = false" class="p-1.5 rounded-lg hover:bg-navy-800 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1 space-y-3">
+        <template x-if="savedArticlesList.length === 0">
+          <div class="text-center py-12">
+            <p class="font-serif text-lg font-bold text-navy-900 dark:text-white">No saved stories yet</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">Bookmark any article in Book Mode or Web Mode to keep it here.</p>
+          </div>
+        </template>
+        <template x-for="item in savedArticlesList" :key="'bm-' + item.id">
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-white/10 hover:border-gold-500 transition flex items-start justify-between gap-3">
+            <div @click="bookmarksOpen = false; openArticle(item)" class="cursor-pointer min-w-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-gold-600 dark:text-gold-400" x-text="item.categoryName"></span>
+              <h4 class="font-serif text-base font-bold text-navy-900 dark:text-white leading-snug mt-0.5" x-text="item.title"></h4>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" x-text="item.author + ' • ' + item.readTime"></p>
+            </div>
+            <button @click="toggleBookmark(item.id)" class="text-slate-400 hover:text-rose-500 p-1 cursor-pointer">✕</button>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: FULL DISTRACTION-FREE ARTICLE READER             -->
+  <!-- ========================================================= -->
+  <div x-show="activeArticle !== null" x-transition.opacity x-cloak
+       class="fixed inset-0 z-[80] bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5"
+       @click.self="closeArticle()">
+    <div class="bg-white dark:bg-[#0D1B30] w-full max-w-3xl max-h-[92vh] rounded-2xl shadow-2xl border border-slate-200 dark:border-gold-500/30 overflow-hidden flex flex-col">
+
+      <!-- Reading Progress Bar -->
+      <div class="h-1.5 w-full bg-slate-100 dark:bg-navy-950 shrink-0">
+        <div class="h-full bg-gradient-to-r from-navy-900 via-gold-500 to-gold-400 transition-all duration-100"
+             :style="'width:' + readerProgress + '%'"></div>
+      </div>
+
+      <!-- Reader Toolbar -->
+      <div class="px-5 py-3.5 border-b border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <span class="text-[11px] font-extrabold uppercase tracking-widest text-gold-600 dark:text-gold-400 bg-gold-50 dark:bg-navy-800 px-2.5 py-1 rounded"
+              x-text="activeArticle?.categoryName"></span>
+
+        <div class="flex items-center gap-2">
+          <!-- Font Size Controls -->
+          <div class="inline-flex items-center bg-slate-100 dark:bg-navy-950 rounded-lg p-0.5 border border-slate-200 dark:border-white/10">
+            <button @click="readerFontSize = 'sm'" :class="readerFontSize === 'sm' ? 'bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900' : 'text-slate-600 dark:text-slate-300'" class="px-2 py-1 text-xs font-bold rounded cursor-pointer">A-</button>
+            <button @click="readerFontSize = 'md'" :class="readerFontSize === 'md' ? 'bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900' : 'text-slate-600 dark:text-slate-300'" class="px-2 py-1 text-xs font-bold rounded cursor-pointer">A</button>
+            <button @click="readerFontSize = 'lg'" :class="readerFontSize === 'lg' ? 'bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900' : 'text-slate-600 dark:text-slate-300'" class="px-2 py-1 text-xs font-bold rounded cursor-pointer">A+</button>
+          </div>
+
+          <button @click="toggleBookmark(activeArticle?.id)"
+                  class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-white/15 text-xs font-bold cursor-pointer"
+                  :class="isBookmarked(activeArticle?.id) ? 'text-gold-600 dark:text-gold-400 border-gold-500' : 'text-slate-600 dark:text-slate-300'">
+            <span x-text="isBookmarked(activeArticle?.id) ? '★ Saved' : '☆ Save'"></span>
+          </button>
+
+          <button @click="closeArticle()" class="p-1.5 rounded-lg text-slate-500 hover:text-navy-900 dark:hover:text-white cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Article Body -->
+      <div x-ref="articleScroll" @scroll="updateReaderProgress()" class="overflow-y-auto px-6 sm:px-10 py-8 space-y-6">
+        <template x-if="activeArticle">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-navy-900 dark:text-white leading-tight"
+                x-text="activeArticle.title"></h2>
+
+            <div class="mt-3 flex flex-wrap items-center gap-2.5 text-sm text-slate-500 dark:text-slate-400 pb-6 border-b border-slate-200 dark:border-white/10">
+              <span class="font-semibold text-navy-900 dark:text-gold-400" x-text="'By ' + activeArticle.author"></span>
+              <span>•</span>
+              <span x-text="activeArticle.date"></span>
+              <span>•</span>
+              <span x-text="activeArticle.readTime"></span>
+            </div>
+
+            <!-- Images Gallery (if available) -->
+            <template x-if="activeArticle.images.length > 0">
+              <div class="my-6 space-y-3">
+                <div class="grid gap-3" :class="activeArticle.images.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'">
+                  <template x-for="(img, imgIdx) in activeArticle.images" :key="'rimg-' + imgIdx">
+                    <figure @click="openLightbox(activeArticle.images, imgIdx)"
+                            class="cursor-pointer group rounded-xl overflow-hidden border border-slate-200 dark:border-white/15 bg-navy-950">
+                      <img :src="img.src" :alt="img.caption || activeArticle.title"
+                           class="w-full aspect-video object-cover group-hover:scale-[1.02] transition duration-300" />
+                      <figcaption x-show="img.caption" class="px-3 py-2 text-xs italic text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-navy-900" x-text="img.caption"></figcaption>
+                    </figure>
+                  </template>
+                </div>
+              </div>
+            </template>
+
+            <!-- Videos (if available) -->
+            <template x-if="activeArticle.videos.length > 0">
+              <div class="my-6 space-y-4">
+                <template x-for="(vid, vIdx) in activeArticle.videos" :key="'rvid-' + vIdx">
+                  <div class="rounded-xl overflow-hidden border border-gold-500/40 bg-navy-950">
+                    <div class="aspect-video w-full">
+                      <template x-if="vid.isYouTube">
+                        <iframe :src="vid.embedUrl" class="w-full h-full" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                      </template>
+                      <template x-if="!vid.isYouTube">
+                        <video :src="vid.src" controls class="w-full h-full object-contain bg-black"></video>
+                      </template>
+                    </div>
+                    <div class="px-4 py-2.5 bg-navy-900 text-white flex items-center justify-between text-xs">
+                      <span class="font-semibold" x-text="vid.title"></span>
+                      <span x-show="vid.duration" class="text-gold-400 font-mono" x-text="vid.duration"></span>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </template>
+
+            <!-- Paragraphs -->
+            <div :class="{
+                   'text-sm leading-relaxed': readerFontSize === 'sm',
+                   'text-base sm:text-[17px] leading-8': readerFontSize === 'md',
+                   'text-lg sm:text-xl leading-9': readerFontSize === 'lg'
+                 }"
+                 class="text-slate-700 dark:text-slate-200 space-y-5 whitespace-pre-line">
+              <template x-for="(para, pIdx) in activeArticle.paragraphs" :key="'rp-' + pIdx">
+                <p :class="pIdx === 0 ? 'editorial-dropcap' : ''" x-text="para"></p>
+              </template>
+            </div>
+
+            <!-- Pull Quote -->
+            <blockquote x-show="activeArticle.pullQuote"
+                        class="my-7 py-5 px-6 bg-navy-900/5 dark:bg-navy-800/70 border-l-4 border-gold-500 rounded-r-xl">
+              <p class="font-serif italic text-xl text-navy-900 dark:text-gold-100"
+                 x-text="'“' + activeArticle.pullQuote + '”'"></p>
+            </blockquote>
+
+            <div class="mt-8 pt-5 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-3">
+              <span class="text-xs text-slate-500 dark:text-slate-400">Share this story with fellow readers.</span>
+              <button @click="copyCitation(activeArticle)"
+                      class="px-4 py-2 rounded-lg bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-900 text-xs font-bold cursor-pointer">
+                Copy Citation
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: IMAGE LIGHTBOX                                   -->
+  <!-- ========================================================= -->
+  <div x-show="activeLightbox !== null" x-transition.opacity x-cloak
+       class="fixed inset-0 z-[90] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4"
+       @click.self="closeLightbox()">
+    <div class="max-w-4xl w-full flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-between text-white">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-400"
+              x-text="activeLightbox ? ('Image ' + (activeLightbox.index + 1) + ' of ' + activeLightbox.images.length) : ''"></span>
+        <div class="flex items-center gap-2">
+          <button x-show="activeLightbox?.images?.length > 1" @click="navigateLightbox(-1)" class="px-3 py-1 rounded bg-navy-800 hover:bg-navy-700 text-xs font-bold cursor-pointer">← Prev</button>
+          <button x-show="activeLightbox?.images?.length > 1" @click="navigateLightbox(1)" class="px-3 py-1 rounded bg-navy-800 hover:bg-navy-700 text-xs font-bold cursor-pointer">Next →</button>
+          <button @click="closeLightbox()" class="px-3 py-1 rounded bg-navy-800 hover:bg-rose-600 text-xs font-bold cursor-pointer">✕ Close</button>
+        </div>
+      </div>
+      <template x-if="activeLightbox">
+        <div class="w-full flex flex-col items-center">
+          <img :src="activeLightbox.images[activeLightbox.index].src"
+               :alt="activeLightbox.images[activeLightbox.index].caption"
+               class="max-h-[75vh] w-auto rounded-xl border-2 border-gold-500/50 shadow-2xl object-contain" />
+          <p x-show="activeLightbox.images[activeLightbox.index].caption"
+             class="mt-3 text-sm text-slate-200 text-center"
+             x-text="activeLightbox.images[activeLightbox.index].caption"></p>
+        </div>
+      </template>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: VIDEO PLAYER                                     -->
+  <!-- ========================================================= -->
+  <div x-show="activeVideo !== null" x-transition.opacity x-cloak
+       class="fixed inset-0 z-[90] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+       @click.self="closeVideo()">
+    <div class="bg-navy-900 w-full max-w-4xl rounded-2xl border border-gold-500/50 overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between text-white">
+        <div class="min-w-0">
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-gold-400">E-Magazine Video</span>
+          <h3 class="font-serif text-lg font-bold truncate" x-text="activeVideo?.title"></h3>
+        </div>
+        <button @click="closeVideo()" class="p-1.5 rounded-lg hover:bg-navy-800 cursor-pointer">✕</button>
+      </div>
+      <div class="aspect-video w-full bg-black">
+        <template x-if="activeVideo && activeVideo.isYouTube">
+          <iframe :src="activeVideo.embedUrl" class="w-full h-full" frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </template>
+        <template x-if="activeVideo && !activeVideo.isYouTube">
+          <video :src="activeVideo.src" controls autoplay class="w-full h-full object-contain"></video>
+        </template>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

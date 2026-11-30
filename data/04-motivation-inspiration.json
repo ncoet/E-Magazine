@@ -1,0 +1,20 @@
+{
+  "order": 4,
+  "slug": "motivation-inspiration",
+  "category": "Motivation & Inspiration",
+  "tagline": "Stories of resilience, growth mindset, and daily encouragement.",
+  "articles": [
+    {
+      "id": "mot-01",
+      "title": "Let's learn English - not just for exams, but for life!",
+      "author": "A.N.Muthumala",
+      "date": "November 24, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "A small effort today, a big world tomorrow!",
+      "content": [],
+      "images": ["assets/images/M-Comic.jpg"],
+      "videos": []
+    }
+  ]
+}

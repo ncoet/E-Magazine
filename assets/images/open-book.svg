@@ -1,0 +1,8 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="450" fill="#0B1F3A"/>
+  <circle cx="400" cy="175" r="105" fill="#D4AF37"/>
+  <path d="M135 340 Q270 280 400 325 Q530 280 665 340 L665 390 Q530 330 400 375 Q270 330 135 390 Z" fill="#F8FAFC"/>
+  <line x1="400" y1="325" x2="400" y2="390" stroke="#0B1F3A" stroke-width="4"/>
+  <polygon points="485,295 512,295 512,415 498,398 485,415" fill="#F5B700"/>
+  <text x="400" y="183" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#0B1F3A">LITERATURE</text>
+</svg>

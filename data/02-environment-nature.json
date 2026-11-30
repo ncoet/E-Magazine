@@ -1,0 +1,50 @@
+{
+  "order": 2,
+  "slug": "environment-nature",
+  "category": "Environment & Nature",
+  "tagline": "Sustainability, green campus initiatives, and appreciation of the natural world.",
+  "articles": [
+    {
+      "id": "env-01",
+      "title": "Greening the Campus: Five Small Habits That Cut Plastic Waste in Half",
+      "author": "Nethmi Fernando",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "From refillable hydration stations to paperless event programmes, student eco-volunteers share practical steps that transformed campus sustainability.",
+      "pullQuote": "A greener college begins not with grand speeches, but with what we carry in our backpacks every morning.",
+      "content": [
+        "At the start of the academic term, our student environmental committee conducted a simple one-week waste audit near the canteen. Single-use bottles and snack wrappers accounted for nearly seventy percent of daily bin volume.",
+        "Rather than relying solely on posters, the team introduced peer-led green stations, encouraged reusable flasks during sports practices, and shifted event notices—including this very e-magazine—to digital editions.",
+        "Within two months, visible litter dropped sharply, proving that clear awareness paired with convenient alternatives makes sustainability effortless."
+      ],
+      "images": [
+        {
+          "src": "assets/images/nature-green.svg",
+          "caption": "Campus Green Initiative visual emblem."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "env-02",
+      "title": "Greening the Campus: Five Small Habits That Cut Plastic Waste in Half",
+      "author": "Nethmi Fernando",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "From refillable hydration stations to paperless event programmes, student eco-volunteers share practical steps that transformed campus sustainability.",
+      "pullQuote": "A greener college begins not with grand speeches, but with what we carry in our backpacks every morning.",
+      "content": [
+        "At the start of the academic term, our student environmental committee conducted a simple one-week waste audit near the canteen. Single-use bottles and snack wrappers accounted for nearly seventy percent of daily bin volume.",
+        "Rather than relying solely on posters, the team introduced peer-led green stations, encouraged reusable flasks during sports practices, and shifted event notices—including this very e-magazine—to digital editions.",
+        "Within two months, visible litter dropped sharply, proving that clear awareness paired with convenient alternatives makes sustainability effortless."
+      ],
+      "images": [
+        {
+          "src": "assets/images/nature-green.svg",
+          "caption": "Campus Green Initiative visual emblem."
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

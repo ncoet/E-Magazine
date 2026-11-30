@@ -1,0 +1,29 @@
+{
+  "order": 13,
+  "slug": "science-research",
+  "category": "Science & Research",
+  "tagline": "Discoveries, student innovations, AI, and applied technology insights.",
+  "articles": [
+    {
+      "id": "sci-01",
+      "title": "Using AI Tools Responsibly as a Personal English Writing Coach",
+      "author": "Ananya Silva",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "How technology students can leverage modern AI feedback to sharpen grammar and clarity while keeping their authentic human voice.",
+      "pullQuote": "Use smart tools as a mirror for your writing, never as a replacement for your thinking.",
+      "content": [
+        "Modern digital tools have placed a patient language tutor within reach of every learner—provided we use them to think deeper rather than skip the craft of writing.",
+        "Instead of asking an AI tool to rewrite an entire essay from scratch, ask it to point out unclear transitions or explain why a particular tense feels off. Comparing your draft side-by-side builds lasting intuition.",
+        "Your personal observations, local stories, and honest reflections are what make your English memorable."
+      ],
+      "images": [
+        {
+          "src": "assets/images/science-ai.svg",
+          "caption": "Science & Research: Craft meets modern technology."
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

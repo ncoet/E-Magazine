@@ -1,0 +1,35 @@
+{
+  "order": 9,
+  "slug": "interviews-personalities",
+  "category": "Interviews & Personalities",
+  "tagline": "Candid conversations with educators, alumni, and inspiring student voices.",
+  "articles": [
+    {
+      "id": "int-01",
+      "title": "Campus Voices: Breaking the Fear of Speaking English on Stage",
+      "author": "Media & Interview Desk",
+      "date": "November 26, 2026",
+      "readTime": "5 min read",
+      "summary": "An inspiring conversation with Dr. Nimal Perera on practical speaking habits, voice confidence, and turning nervous energy into stage presence.",
+      "pullQuote": "Listeners care 80% about the clarity of your thought and only 20% about accent.",
+      "content": [
+        "In this featured interview, Applied Linguistics mentor Dr. Nimal Perera shares why perfectionism stalls student speakers and offers three immediately usable habits for everyday fluency.",
+        "First, embrace the 'Pause & Breathe' technique instead of rushing through nervous filler words. A calm two-second pause actually makes a speaker sound more authoritative.",
+        "Second, practice recording sixty-second voice notes describing something you learned each evening. Listening back gently trains both pronunciation and natural pacing."
+      ],
+      "images": [
+        {
+          "src": "assets/images/interview-stage.svg",
+          "caption": "Campus Voices Studio Interview spotlight."
+        }
+      ],
+      "videos": [
+        {
+          "src": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+          "title": "Sample Video Embed (Replace URL in 09-interviews-personalities.json)",
+          "duration": "06:42"
+        }
+      ]
+    }
+  ]
+}

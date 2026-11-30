@@ -1,0 +1,24 @@
+{
+  "order": 22,
+  "slug": "puzzles-quizzes",
+  "category": "Puzzles & Quizzes",
+  "tagline": "Word games, riddles, idiom challenges, and brain teasers.",
+  "articles": [
+    {
+      "id": "puz-01",
+      "title": "English Day Wordsmith Challenge: Idioms & Confusing Pairs",
+      "author": "Literary Quiz Desk",
+      "date": "November 27, 2026",
+      "readTime": "3 min read",
+      "summary": "Test your instinct on classic idioms, commonly confused words, and witty linguistic riddles.",
+      "pullQuote": "Every word puzzle is a playful workout for a sharper mind.",
+      "content": [
+        "1. Idiom Check: What does 'burn the midnight oil' mean? (Answer: Working or studying late into the night.)",
+        "2. Tricky Pair: Choose the right word — 'Daily reading has a positive [affect / effect] on writing.' (Answer: 'effect' as a noun; 'affect' is usually the verb!)",
+        "3. Classic Riddle: What five-letter English word becomes shorter when you add two letters to it? (Answer: 'Short' -> 'Shorter'!)"
+      ],
+      "images": [],
+      "videos": []
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "order": 7,
+  "slug": "creative-writing",
+  "category": "Creative Writing",
+  "tagline": "Expressive prose, reflective essays, and imaginative narratives.",
+  "articles": [
+    {
+      "id": "cw-01",
+      "title": "Monsoon Rain on the Veranda: Ten Minutes of Quiet Observation",
+      "author": "Meera Subramaniam",
+      "date": "November 22, 2026",
+      "readTime": "3 min read",
+      "summary": "A reflective piece on how slowing down to notice small sensory details transforms ordinary essays into vivid prose.",
+      "pullQuote": "Good writing begins long before you pick up a pen—it begins the moment you truly pay attention.",
+      "content": [
+        "At four in the afternoon, the sky above the coconut palms turns the color of wet slate. Before the first drop hits the corrugated roof, the air carries that unmistakable earthy fragrance of warm dust meeting rain.",
+        "Writers often search far away for dramatic subjects, yet the sharpest imagery lives right beside us: the steam curling off evening tea, the rhythmic tap of chalk on a board, or footsteps echoing down an empty corridor after lectures.",
+        "Try spending five quiet minutes describing a single ordinary scene without relying on tired adjectives—watch how quickly your vocabulary comes alive."
+      ],
+      "images": [],
+      "videos": []
+    }
+  ]
+}

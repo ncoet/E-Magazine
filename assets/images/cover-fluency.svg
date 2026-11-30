@@ -1,0 +1,23 @@
+<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071426"/><stop offset="55%" stop-color="#0B1F3A"/><stop offset="100%" stop-color="#1C3C6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/><line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/><line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="200" y1="0" x2="200" y2="450"/><line x1="400" y1="0" x2="400" y2="450"/><line x1="600" y1="0" x2="600" y2="450"/>
+  </g>
+  <path d="M160 225 Q400 60 640 225" fill="none" stroke="#F5B700" stroke-width="3.5"/>
+  <path d="M160 225 Q400 390 640 225" fill="none" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="8 8"/>
+  <circle cx="170" cy="185" r="42" fill="#F8FAFC"/>
+  <path d="M98 355 C98 275 130 245 170 245 C210 245 242 275 242 355 Z" fill="#F8FAFC" fill-opacity="0.92"/>
+  <circle cx="630" cy="185" r="42" fill="#D4AF37"/>
+  <path d="M558 355 C558 275 590 245 630 245 C670 245 702 275 702 355 Z" fill="#D4AF37" fill-opacity="0.92"/>
+  <rect x="295" y="140" width="210" height="72" rx="14" fill="#FFFFFF"/>
+  <text x="400" y="183" text-anchor="middle" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#0B1F3A">Voices in Motion</text>
+  <rect x="315" y="245" width="170" height="50" rx="12" fill="#F5B700"/>
+  <text x="400" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#0B1F3A">ARTS &amp; CULTURE</text>
+</svg>

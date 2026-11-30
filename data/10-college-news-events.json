@@ -1,0 +1,25 @@
+{
+  "order": 10,
+  "slug": "college-news-events",
+  "category": "College News & Events",
+  "tagline": "Highlights from English Day, workshops, sports meets, and campus milestones.",
+  "articles": [
+    {
+      "id": "col-01",
+      "title": "English Day 2026",
+      "author": "P.P.P.G.Nethmika",
+      "date": "November 27, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+         {
+          "src": "assets/images/10.1.jpg",
+          "caption": "Cartoon"
+        }
+      ],
+      "videos": []
+    }
+  ]
+}
