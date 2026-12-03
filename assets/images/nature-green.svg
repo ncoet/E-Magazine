@@ -1,9 +1,0 @@
-<svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
-  <rect width="800" height="450" fill="#0B1F3A"/>
-  <circle cx="400" cy="215" r="145" fill="#132B4F" stroke="#D4AF37" stroke-width="2" stroke-dasharray="6 6"/>
-  <circle cx="400" cy="215" r="95" fill="#D4AF37" fill-opacity="0.18"/>
-  <path d="M400 320 C400 220 320 155 245 160 C265 245 320 300 400 320 Z" fill="#F5B700"/>
-  <path d="M400 320 C400 200 480 135 560 145 C540 235 480 295 400 320 Z" fill="#F8FAFC"/>
-  <line x1="400" y1="125" x2="400" y2="355" stroke="#D4AF37" stroke-width="6" stroke-linecap="round"/>
-  <text x="400" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="4" fill="#D4AF37">SUSTAINABLE CAMPUS</text>
-</svg>
