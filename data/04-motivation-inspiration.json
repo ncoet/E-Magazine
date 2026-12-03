@@ -1,0 +1,68 @@
+{
+  "order": 4,
+  "slug": "motivation-inspiration",
+  "category": "Motivation & Inspiration",
+  "tagline": "Stories of resilience, growth mindset, and daily encouragement.",
+  "articles": [
+    {
+      "id": "mot-01",
+      "title": "Let's learn English - not just for exams, but for life!",
+      "author": "A.N.Muthumala",
+      "date": "November 24, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "A small effort today, a big world tomorrow!",
+      "content": [],
+      "images": [
+        {
+          "src": "assets/images/M-Comic.jpg",
+          "caption": "Comic"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "mot-02",
+      "title": "The Door you Haven't Opened yet.",
+      "author": "A.N.Muthumala",
+      "date": "November 24, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "Every new journey begins with the courage to take the first step.",
+      "content": [],
+      "images": [
+        {
+          "src": "assets/images/04.2.jpg",
+          "caption": "The Door you Haven't Opened yet."
+        }
+      ],
+      "videos": []
+    },
+
+    {
+      "id": "mot-03",
+      "title": "THE CONFIDENCE WITHIN: LEARNING TO ACCEPT BEFORE LEARNING TO SHINE",
+      "author": "M.C.F.Leena",
+      "date": "November 24, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "Accept yourself. Build upon your strengths. Work on your weaknesses. And never let someone else's opinion become the measure of your worth.",
+      "content": [],
+      "images": [
+        {
+          "src": "assets/images/04.3.1.jpg",
+          "caption": "Page 1"
+        },
+        {
+          "src": "assets/images/04.3.2.jpg",
+          "caption": "Page 2"
+        },
+        {
+          "src": "assets/images/04.3.3.jpg",
+          "caption": "Page 3"
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

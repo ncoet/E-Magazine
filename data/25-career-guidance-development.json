@@ -1,0 +1,24 @@
+{
+  "order": 25,
+  "slug": "career-guidance-development",
+  "category": "Career Guidance & Development",
+  "tagline": "Skill building, interview preparation, portfolios, and future pathways.",
+  "articles": [
+    {
+      "id": "car-01",
+      "title": "Building a Standout Digital Portfolio Before Graduation",
+      "author": "Career & Skills Cell",
+      "date": "November 25, 2026",
+      "readTime": "4 min read",
+      "summary": "Why documenting your projects, lesson aids, designs, and clear English project summaries sets you apart in interviews.",
+      "pullQuote": "Don't just list skills on a CV—show real work and tell the story behind how you built it.",
+      "content": [
+        "Whether you are preparing to teach technology, build software applications, or enter digital media, a clean portfolio speaks louder than a list of buzzwords.",
+        "Write concise two-paragraph summaries in clear English for each project explaining the problem you solved, the tools you used, and what you learned along the way.",
+        "Keep your LinkedIn profile, GitHub repositories, and design samples organized and updated every semester."
+      ],
+      "images": [],
+      "videos": []
+    }
+  ]
+}
