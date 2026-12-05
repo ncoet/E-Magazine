@@ -1,0 +1,104 @@
+{
+  "order": 13,
+  "slug": "science-research",
+  "category": "Science & Research",
+  "tagline": "Discoveries, student innovations, AI, and applied technology insights.",
+  "articles": [
+    {
+      "id": "sci-01",
+      "title": "THE ZOMBIE ANT FUNGUS",
+      "author": "J.K.P.T.Rathnamali",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images4/13.1.jpg",
+          "caption": "THE ZOMBIE ANT FUNGUS"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "sci-02",
+      "title": "About Quantum Technology Beyond 0 and 1",
+      "author": "Punsara Bimal",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images4/13.2.1.jpg",
+          "caption": "Page 1"
+        },
+        {
+          "src": "images4/13.2.2.jpg",
+          "caption": "Page 2"
+        },
+        {
+          "src": "images4/13.2.3.jpg",
+          "caption": "Page 3"
+        },
+        {
+          "src": "images4/13.2.4.jpg",
+          "caption": "Page 4"
+        },
+        {
+          "src": "images4/13.2.5.jpg",
+          "caption": "Page 5"
+        },
+        {
+          "src": "images4/13.2.6.jpg",
+          "caption": "Page 6"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "sci-03",
+      "title": "Looking Up: How Astronomy is Unlocking the Secrets of Our Universe",
+      "author": "R.A.D.Gihan",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images4/13.3.1.jpg",
+          "caption": "Page 1"
+        },
+        {
+          "src": "images4/13.3.2.jpg",
+          "caption": "Page 2"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "sci-04",
+      "title": "The Magic World of Quantum Physics",
+      "author": "N.W.G.L.T.Rashmika",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images4/13.4.1.jpg",
+          "caption": "Page 1"
+        },
+        {
+          "src": "images4/13.4.2.jpg",
+          "caption": "Page 2"
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

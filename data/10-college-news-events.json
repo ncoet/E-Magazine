@@ -1,0 +1,143 @@
+{
+  "order": 10,
+  "slug": "college-news-events",
+  "category": "College News & Events",
+  "tagline": "Highlights from English Day, workshops, sports meets, and campus milestones.",
+  "articles": [
+    {
+      "id": "col-01",
+      "title": "English Day 2026",
+      "author": "P.P.P.G.Nethmika",
+      "date": "November 27, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+         {
+          "src": "images/10.1.jpg",
+          "caption": "Cartoon"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "col-02",
+      "title": "NCOET SPORTS",
+      "author": "Dulmi Kavindya",
+      "date": "November 28, 2026",
+      "readTime": "8 min read",
+      "summary": "",
+      "pullQuote": "One team. Different backgrounds. One NCOET spirit. Forever remembered – Nilwala 2026. ",
+      "content": [],
+      "images": [
+        {
+          "src": "images/10.2.1.png",
+          "caption": "Page 1"
+        },
+        {
+          "src": "images/10.2.2.png",
+          "caption": "Page 2"
+        },
+        {
+          "src": "images/10.2.3.png",
+          "caption": "Page 3"
+        },
+        {
+          "src": "images/10.2.4.png",
+          "caption": "Page 4"
+        },
+        {
+          "src": "images/10.2.5.png",
+          "caption": "Page 5"
+        },
+        {
+          "src": "images/10.2.6.png",
+          "caption": "Page 6"
+        }
+      ],
+      "videos": [
+        {
+          "src": "https://www.youtube.com/watch?v=zoW2G3WLozs",
+          "title": "NCOET SPORTS",
+          "duration": "11:49"
+        }
+      ]
+    },
+    {
+      "id": "col-03",
+      "title": "A Year of Firsts, Friendships & Unforgettable Memories: A Glimpse into NCOET 2025",
+      "author": "B.N.Nawodya",
+      "date": "November 29, 2026",
+      "readTime": "6 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images/10.3.1.png",
+          "caption": "Page 1"
+        },
+        {
+          "src": "images/10.3.2.png",
+          "caption": "Page 2"
+        },
+        {
+          "src": "images/10.3.3.png",
+          "caption": "Page 3"
+        },
+        {
+          "src": "images/10.3.4.png",
+          "caption": "Page 4"
+        },
+        {
+          "src": "images/10.3.5.png",
+          "caption": "Page 5"
+        },
+        {
+          "src": "images/10.3.6.png",
+          "caption": "Page 6"
+        },
+        {
+          "src": "images/10.3.7.png",
+          "caption": "Page 7"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "col-04",
+      "title": "Our College, Our English, Our Futur",
+      "author": "J.M.D.A.Jayarathna",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "",
+      "pullQuote": "For the FIRST 'I'IME, a National College of Education offers a Teacher Degree in English Medium - NCOET Kuliyapitiya",
+      "content": [],
+      "images": [
+        {
+          "src": "images/10.4.jpg",
+          "caption": "Page 1"
+        }
+      ],
+      "videos": []
+    },
+      {
+      "id": "col-05",
+      "title": "DASSISRA 2026",
+      "author": "M.A.C.Chamathsara",
+      "date": "November 26, 2026",
+      "readTime": "4 min read",
+      "summary": "",
+      "pullQuote": "Our first event, our first shared success, and the beginning of memories that will last a lifetime.",
+      "content": [],
+      "images": [
+        {
+          "src": "images/10.5.jpg",
+          "caption": "DASSISRA 2026"
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

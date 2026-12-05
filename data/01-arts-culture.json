@@ -1,0 +1,49 @@
+{
+  "order": 1,
+  "slug": "arts-culture",
+  "category": "Arts & Culture",
+  "tagline": "Music, drama, heritage crafts, and creative expression across campus.",
+  "articles": [
+    {
+      "id": "arts-01",
+      "title": "Where Imagination Takes Shape - Turning everyday paper, textured cardboard, and vibrant pipe cleaners into timeless keepsakes",
+      "author": "Mohammed Ramees Fathima Samha",
+      "date": "November 27, 2026",
+      "readTime": "4 min read",
+      "featured": true,
+      "summary": "",
+      "pullQuote": "Every handicraft featured in this showcase is an original, own creation—thoughtfully envisioned, hand-assembled, and finished from scratch with passion and attention to detail",
+      "content": [
+        "In a fast-paced digital age, there is a quiet magic in slowing down to build something tangible by hand. True handicraft is never merely about assembling materials; it is the patience of folding, sculpting, and arranging simple elements until they radiate warmth and personality. From a striking sunburst wall clock accented with delicate pink roses to fluted cardboard vases brimming with everlasting paper blossoms, each piece breathes fresh life into ordinary spaces",
+        "Festive moments become even more memorable when celebrated through personalized paper artistry — such as a purple-and-gold pop-up Eid card featuring intricate 3D motifs or a bright red Diwali card adorned with layered diyas. Alongside these sit plush, hand-twisted chenille stem bouquets resting in miniature pots, proving that thoughtful design can transform humble craft supplies into heartfelt decor"
+      ],
+      "images": [
+        {
+          "src": "images/01.1.1.jpeg",
+          "caption": "Sunburst Wall Clock - Radial design with rose accents."
+        },
+        {
+          "src": "images/01.1.2.jpeg",
+          "caption": "Paper Floral Vases - Sculpted blooms in textured craft pots."
+        },
+        {
+          "src": "images/01.1.3.jpeg",
+          "caption": "Eid Pop-Up Card - 3D paper craft with crescent motifs."
+        },
+        {
+          "src": "images/01.1.4.png",
+          "caption": "Diwali Greeting Card - Layered scalloped edge & diya art."
+        },
+        {
+          "src": "images/01.1.5.png",
+          "caption": "Fluted Vase & Blooms - Rolled paper & chenille stems."
+        },
+        {
+          "src": "images/01.1.6.png",
+          "caption": "Velvet Mini Bouquet - Hand-twisted pipe cleaner florals."
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

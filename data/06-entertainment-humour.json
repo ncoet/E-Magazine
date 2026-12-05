@@ -1,0 +1,88 @@
+{
+  "order": 6,
+  "slug": "entertainment-humour",
+  "category": "Entertainment & Humour",
+  "tagline": "Lighthearted campus comedy, film talks, and witty observations.",
+  "articles": [
+    {
+      "id": "ent-01",
+      "title": "Exam Season",
+      "author": "A.D.M.A.Imalsha",
+      "date": "November 23, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+         {
+          "src": "images/06.1.jpg",
+          "caption": "Cartoon"
+        }
+      ],
+      "videos": []
+    },
+      {
+      "id": "ent-02",
+      "title": "Canteen Life",
+      "author": "A.D.M.A.Imalsha",
+      "date": "November 23, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+         {
+          "src": "images/06.3.jpg",
+          "caption": "Cartoon"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "ent-03",
+      "title": "Crush Story",
+      "author": "A.D.M.A.Imalsha",
+      "date": "November 23, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+         {
+          "src": "images/06.2.jpg",
+          "caption": "Cartoon"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "ent-04",
+      "title": "Teacher Trainee Life",
+      "author": "",
+      "date": "November 23, 2026",
+      "readTime": "3 min read",
+      "summary": "",
+      "pullQuote": "Big dreams.... Small hours... Same teacher trainee!",
+      "content": [],
+      "images": [
+         {
+          "src": "images/06.4.1.jpg",
+          "caption": "Page 1"
+        },
+        {
+          "src": "images/06.4.2.jpg",
+          "caption": "Page 2"
+        },
+        {
+          "src": "images/06.4.3.jpg",
+          "caption": "Page 3"
+        },
+        {
+          "src": "images/06.4.4.jpg",
+          "caption": "Page 4"
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

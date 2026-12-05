@@ -1,0 +1,93 @@
+{
+  "order": 8,
+  "slug": "poetry-literature",
+  "category": "Poetry & Literature",
+  "tagline": "Original student verses, literary appreciation, and classic reflections.",
+  "articles": [
+    {
+      "id": "poet-01",
+      "title": "Robarosia",
+      "author": "B.P.G.Hansani Sewwandi",
+      "date": "November 27, 2026",
+      "readTime": "2 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images/08.1.png",
+          "caption": "Robarosia"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "poet-02",
+      "title": "Amma",
+      "author": "H.W.D.H.Gunarathna",
+      "date": "November 27, 2026",
+      "readTime": "2 min read",
+      "summary": "",
+      "pullQuote": "Some bonds can't be put into words.",
+      "content": [],
+      "images": [
+        {
+          "src": "images/08.2.jpg",
+          "caption": "Mother"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "poet-03",
+      "title": "NCoET Sky",
+      "author": "T.S.Nimnadanee",
+      "date": "November 27, 2026",
+      "readTime": "2 min read",
+      "summary": "",
+      "pullQuote": "One Vision. One Flight. Endless Dreams.",
+      "content": [],
+      "images": [
+        {
+          "src": "images/08.3.jpg",
+          "caption": "NCoET Sky"
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "poet-04",
+      "title": "The Unfolding of a Teacher's Soul.",
+      "author": "Harsha",
+      "date": "November 27, 2026",
+      "readTime": "2 min read",
+      "summary": "",
+      "pullQuote": "Because every teacher's journey begins with a dream... ♡",
+      "content": [],
+      "images": [
+        {
+          "src": "images/08.4.png",
+          "caption": "The Unfolding of a Teacher's Soul."
+        }
+      ],
+      "videos": []
+    },
+    {
+      "id": "poet-05",
+      "title": "Hands That Build Tomorrow",
+      "author": "H.D.I.C.Gunasekara",
+      "date": "November 27, 2026",
+      "readTime": "2 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images/08.5.png",
+          "caption": "Hands That Build Tomorrow."
+        }
+      ],
+      "videos": []
+    }
+  ]
+}

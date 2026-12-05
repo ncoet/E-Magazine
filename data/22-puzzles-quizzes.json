@@ -1,0 +1,25 @@
+{
+  "order": 22,
+  "slug": "puzzles-quizzes",
+  "category": "Puzzles & Quizzes",
+  "tagline": "Word games, riddles, idiom challenges, and brain teasers.",
+  "articles": [
+    {
+      "id": "puz-01",
+      "title": "Between Bells & Brain Cells.",
+      "author": "M.C.F.Leena",
+      "date": "November 27, 2026",
+      "readTime": "15 min read",
+      "summary": "",
+      "pullQuote": "",
+      "content": [],
+      "images": [
+        {
+          "src": "images2/22.1.png",
+          "caption": "A crossword puzzle"
+        }
+      ],
+      "videos": []
+    }
+  ]
+}
